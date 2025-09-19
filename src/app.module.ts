@@ -4,20 +4,26 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Users } from './user/user.entity';
 import { UserModule } from './user/user.module';
+import { Posts } from './posts/entities/post.entity';
+import { PostsModule } from './posts/posts.module';
+import { RolesModule } from './roles/roles.module';
+import { Role } from './roles/entities/role.entity';
 
 @Module({
   imports: [
       TypeOrmModule.forRoot({ 
       type: 'postgres',
-      host: 'localhost', // your postgres host
-      port: 5432,        // default postgres port
-      username: 'postgres', // your db username
-      password: 'admin', // your db password
-      database: 'testdb',   // your database name
-      entities: [Users],
-      synchronize: true,    // auto-create tables; turn off in prod!
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'admin',
+      database: 'testdb', 
+      entities: [Users,Posts,Role],
+      synchronize: true
     }),
-    UserModule
+    UserModule,
+    PostsModule,
+    RolesModule
   ],
   controllers: [AppController],
   providers: [AppService],

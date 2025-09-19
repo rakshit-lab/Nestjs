@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Post, Query } from "@nestjs/common";
 import { UserService } from "./user.service";
 import { Users } from "./user.entity";
-import { CreateUserDto } from "src/dto/create-user.dto";
+import { CreateUserDto } from "src/user/dto/create-user.dto";
 
 @Controller('users')
 export class UserController {
@@ -11,10 +11,16 @@ export class UserController {
   async getAll(
     @Query('page') page = '1',
     @Query('limit') limit = '10',
+    @Query('name') name?: string,
+    @Query('email') email?: string,
+    @Query('sortBy') sortBy?: keyof Users,
+    @Query('sortOrder') sortOrder?: 'ASC' | 'DESC',
   ) {
     const pageNumber = parseInt(page);
     const limitNumber = parseInt(limit);
-    return this.userService.getUserList(pageNumber, limitNumber);
+    return this.userService.getUserList(pageNumber, limitNumber, {
+      name,email
+    },  { sortBy, sortOrder });
   }
 
   @Get(':id')
